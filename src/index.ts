@@ -67,6 +67,7 @@ export default function main(
   const numberText = hasSigned ? toNormal.slice(1) : toNormal;
   const numberToChars = numberText
     .replace(/[,，]/g, '')
+    .replace(/^0+(?=\d)/, '')
     .split('')
     .reverse();
 
