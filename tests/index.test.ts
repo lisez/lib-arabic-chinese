@@ -3,6 +3,23 @@ import Converter, { IConverterConfig } from '../src/index';
 import TestCases from './testcases.json';
 import zhCharMapping from './utils/zhCharsMapping';
 
+test.each([
+  ['00', '0'],
+  ['07', '7'],
+  ['007', '7'],
+  ['0012', '12'],
+  ['0100', '100'],
+  ['01000', '1000'],
+  ['010000', '10000'],
+  ['-00', '-0'],
+  ['-007', '-7'],
+  ['+０，００７', '+7'],
+  ['0009007199254740993', '9007199254740993'],
+])('ignores redundant leading zeros in %s', (padded, unpadded) => {
+  expect(Converter(padded)).toBe(Converter(unpadded));
+  expect(Converter(padded, { caseType: 'lower' })).toBe(Converter(unpadded, { caseType: 'lower' }));
+});
+
 for (const testset of TestCases) {
   describe(testset.set, () => {
     for (const [tNumber, eValue] of Object.entries(testset.data)) {
